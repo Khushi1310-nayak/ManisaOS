@@ -33,29 +33,6 @@ export const aboutPoints = [
   },
 ];
 
-export const drives = [
-  {
-    title: "Curiosity",
-    body: "I love exploring new technologies and understanding how things work.",
-  },
-  {
-    title: "Impact",
-    body: "Building solutions that solve real problems and create real value.",
-  },
-  {
-    title: "Growth",
-    body: "Constantly learning, evolving and becoming a better version of myself.",
-  },
-  {
-    title: "Creativity",
-    body: "I believe the best solutions blend logic with imagination.",
-  },
-  {
-    title: "Community",
-    body: "Sharing knowledge, building together, and contributing to open source.",
-  },
-];
-
 export const skillGroups = [
   { label: "Frontend", items: ["Next.js", "TypeScript", "React", "Tailwind CSS"] },
   { label: "Backend", items: ["Node.js", "Express.js", "REST APIs", "Firebase"] },
