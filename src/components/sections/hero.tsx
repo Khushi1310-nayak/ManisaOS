@@ -16,11 +16,6 @@ export function Hero() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
-            <FadeContent trigger="mount" duration={0.8} className="flex items-center gap-4 editorial-kicker mb-8">
-              <span className="h-px w-10 bg-oxblood" />
-              <span>Selected Portfolio · 2026</span>
-            </FadeContent>
-
             <SplitText
               text={identity.name}
               tag="h1"

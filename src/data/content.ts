@@ -3,7 +3,7 @@ export const identity = {
   monogram: "MN",
   roleLine: "AI Builder • Full Stack Developer • Problem Solver",
   credentialsLine:
-    "Aspiring Software Engineer | Full-Stack Developer | Project Admin (ECWoC’26) | Open Source Contributor (ECSoC’26)",
+    "Aspiring Software Engineer | Full-Stack Developer | Project Admin (ECWoC’26) | Open Source Contributor & Project Admin ECSoC’26",
   founderNote: "Founder, ContriTrack — launching soon",
   about:
     "I'm Manisa, a passionate developer and AI enthusiast who loves turning ideas into intelligent, meaningful, and impactful digital experiences.",
@@ -102,18 +102,17 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        challenge: "Commit and line counts are easy to collect, but they can flatten very different kinds of work into one misleading total.",
-        solution: "The contribution view brings GitHub activity together with sprint and deliverable context, then uses Jain's Fairness Index as a comparison signal. The score is framed for review and discussion, not as an automatic grade.",
+        challenge: "GitHub telemetry depends on several API calls, and a failed commit-detail request can leave contribution data incomplete.",
+        solution: "The sync uses exponential backoff, fetches commit details in small parallel batches, and keeps previously stored additions and deletions when a refresh fails. Signed push webhooks schedule the heavier sync after returning a response to GitHub.",
       },
       {
-        challenge: "A shared workspace needs useful collaboration data without making every member's data visible to every other role.",
-        solution: "Workspace roles, scoped developer API keys, and rate limiting define who can access each operation. Encrypted snapshots and audit-ready reports keep sensitive workspace data within explicit product flows.",
+        challenge: "A fairness score can be mistaken for a complete measure of effort or code quality.",
+        solution: "Jain's Fairness Index is calculated from commit distribution. The product keeps line changes, active days, pull request activity, and the score visible as separate signals so the index is not presented as a complete evaluation.",
       },
     ],
     notes: [
-      "GitHub activity is evidence of visible work, not a complete measure of effort. Planning, research, reviews, and offline collaboration still need team context.",
-      "Fairness scores are intended to support reflection and evaluator conversations; they should not be treated as an automatic grade or a standalone judgment of a contributor.",
-      "The read-only sample workspace at contritrack.app/demo is available for exploring the product without joining a live team.",
+      "Analytics use a bounded recent commit history. Git activity cannot capture planning, research, discussion, or other work that never appears in GitHub.",
+      "The fairness index measures equality of commit counts, not the difficulty or quality of each contribution. The review-quality value is a proxy based on pull request volume and lines changed, not direct review-quality telemetry.",
     ],
   },
   {
@@ -149,8 +148,8 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        challenge: "Running specialist agents in sequence made a styling request wait on work that could happen at the same time.",
-        solution: "The orchestrator runs independent checks together, gathers their context, and sends candidate looks to the evaluation judge for ranking and plain-language reasoning.",
+        challenge: "Each styling decision depends on context from several specialists, and missing that context can make the final outfit or explanation feel ungrounded.",
+        solution: "The orchestrator passes wardrobe and profile context through a defined sequence of trend, weather, color, event, outfit, accessory, and evaluation stages. The evaluator receives the completed candidates plus weather and trend context before ranking them and explaining the result.",
       },
       {
         challenge: "A request depends on external model providers, so a timeout or outage can interrupt the whole styling flow.",
@@ -159,7 +158,7 @@ export const projects: Project[] = [
     ],
     notes: [
       "Recommendations depend on wardrobe entries and external weather and model responses; the system cannot verify fit, fabric, or availability in person.",
-      "Provider access, latency, and model behavior can vary. Failover improves resilience, but cannot guarantee that every request will complete.",
+      "Agent stages run in sequence, so total response time depends on each step as well as external provider latency. Failover and deterministic fallbacks improve resilience but cannot guarantee every request will complete.",
       "The MCP server exposes wardrobe and styling tools to compatible clients, so connect it only to assistants trusted with that information.",
     ],
   },
@@ -184,29 +183,29 @@ export const projects: Project[] = [
       "Next.js 14",
       "TypeScript",
       "Yahoo Finance",
-      "Catmull-Rom Canvas",
+      "Catmull-Rom SVG Chart",
       "Optional Fastify / SSE",
     ],
     details: [
       "Temporal delta diffing (T₀ vs T_now) instead of arbitrary midnight-based daily change.",
       "Top Deck Attention Desk with composite anomaly scores and rationale chips.",
-      "Continuous financial spline canvas with crosshair scrubbing, volume histogram, and T₀ reference line.",
+      "Continuous SVG spline chart with crosshair scrubbing, volume histogram, and T₀ reference line.",
       "Interactive anomaly heuristic playground with scenario presets: Institutional Squeeze, Flash Breakdown, Quiet Session.",
       "Browser-local session persistence; quotes use a warm cache with clearly marked synthetic fallbacks.",
     ],
     challenges: [
       {
-        challenge: "Updating a smooth, high-resolution chart alongside incoming quotes can make the browser do repeated rendering work.",
-        solution: "A custom canvas renderer draws the financial curves and schedules updates through requestAnimationFrame. This keeps chart rendering in a controlled loop instead of rebuilding a chart component for every quote.",
+        challenge: "The chart needs to show intraday price movement, volume, and the saved session baseline together while remaining interactive during quote updates.",
+        solution: "The chart builds a smoothed Catmull-Rom price path as SVG, layers volume bars and the session baseline on the same plot, and maps pointer movement to the nearest candle for crosshair and quote details.",
       },
       {
-        challenge: "Market data can be delayed, cached, or unavailable, while many open watchlists can trigger duplicate requests.",
-        solution: "The warm cache and optional Fastify/SSE path centralize updates and reduce duplicate polling. Clearly marked synthetic fallbacks keep the interface demonstrable when live quotes are unavailable.",
+        challenge: "Market data may be delayed, stale, or unavailable, so the interface needs to distinguish provider failure from a fresh quote.",
+        solution: "Equibles is the primary feed with a 15-minute asOf delay gate, Yahoo Finance is the fallback, and the adapters can return stale cached quotes or clearly marked synthetic data if providers fail. The default web app polls; SSE is an optional external API mode.",
       },
     ],
     notes: [
-      "Intraday baselines and anomaly signals depend on the timestamps and coverage returned by the market data source; gaps or stale quotes can affect comparisons.",
-      "Simulation scenarios are provided for development and demonstration when live market data is unavailable. Simulated output should not be read as a live signal.",
+      "Equibles quotes are held until their asOf time is at least 15 minutes old; PulseMark is not connected directly to an NSE/BSE exchange feed. Yahoo Finance is the fallback, and cached or synthetic data may be shown with feed status.",
+      "Session snapshots and watchlists are stored in the current browser's local storage and do not sync across devices. Simulation data is for testing and demonstration only.",
       "PulseMark is a monitoring and visualization project, not financial advice or an order execution system.",
     ],
   },
