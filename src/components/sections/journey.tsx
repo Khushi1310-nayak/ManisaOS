@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import FadeContent from "@/components/FadeContent";
 import SpotlightCard from "@/components/SpotlightCard";
 import { SectionHeading } from "@/components/section-heading";
@@ -123,11 +123,7 @@ export function Journey() {
                         <span className="text-[11px] uppercase tracking-[0.2em] text-brass">
                           {String(i + 1).padStart(2, "0")} · {cert.issuer}
                         </span>
-                        {cert.kind === "external" ? (
-                          <ExternalLink className="size-3.5 text-muted-foreground group-hover:text-oxblood transition-colors shrink-0" />
-                        ) : (
-                          <ArrowUpRight className="size-3.5 text-muted-foreground group-hover:text-oxblood transition-colors shrink-0" />
-                        )}
+                        <ArrowUpRight className="size-3.5 text-muted-foreground group-hover:text-oxblood transition-colors shrink-0" />
                       </div>
                       <h4 className="font-serif text-xl md:text-2xl leading-snug text-ink group-hover:text-oxblood transition-colors mt-2">
                         {cert.title}
