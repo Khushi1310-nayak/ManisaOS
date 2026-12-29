@@ -16,33 +16,35 @@ export function Hero() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
-            <h1
-              aria-label={identity.name}
-              className="editorial-display flex flex-wrap items-baseline gap-x-[0.2em] text-[clamp(4.25rem,10vw,9.5rem)] leading-[0.98]"
-            >
-              <ShinyText
-                text="Manisa"
-                color="#171411"
-                shineColor="#7a2330"
-                trigger="hover"
-                speed={2.6}
-                shineWidth={24}
-                glow={0.12}
-                className="inline-block"
-              />
-              <ShinyText
-                text="Nayak"
-                color="#7a2330"
-                shineColor="#c9a86a"
-                trigger="hover"
-                speed={2.6}
-                shineWidth={24}
-                glow={0.12}
-                className="inline-block"
-              />
-            </h1>
+            <FadeContent trigger="mount" delay={0.12} duration={1.8} blur={6}>
+              <h1
+                aria-label={identity.name}
+                className="editorial-display flex flex-wrap items-baseline gap-x-[0.2em] text-[clamp(4.25rem,10vw,9.5rem)] leading-[0.98]"
+              >
+                <ShinyText
+                  text="Manisa"
+                  color="#171411"
+                  shineColor="#7a2330"
+                  trigger="hover"
+                  speed={2.6}
+                  shineWidth={24}
+                  glow={0.12}
+                  className="inline-block"
+                />
+                <ShinyText
+                  text="Nayak"
+                  color="#7a2330"
+                  shineColor="#c9a86a"
+                  trigger="hover"
+                  speed={2.6}
+                  shineWidth={24}
+                  glow={0.12}
+                  className="inline-block"
+                />
+              </h1>
+            </FadeContent>
 
-            <FadeContent trigger="mount" delay={0.35} duration={0.9}>
+            <FadeContent trigger="mount" delay={0.55} duration={1.2} blur>
               <ShinyText
                 text={identity.roleLine}
                 color="#7a2330"
@@ -83,7 +85,7 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <FadeContent trigger="mount" delay={0.25} duration={1}>
+            <FadeContent trigger="mount" delay={0.38} duration={1.4} blur>
               <figure className="relative">
                 <SpotlightCard
                   theme="light"
