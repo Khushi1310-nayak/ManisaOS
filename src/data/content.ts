@@ -64,6 +64,7 @@ export type Project = {
   stack: string[];
   details: string[];
   notes: string[];
+  challenges?: { challenge: string; solution: string }[];
 };
 
 export const projects: Project[] = [
@@ -99,9 +100,20 @@ export const projects: Project[] = [
       "Developer REST API with SHA-256 hashed ct_live_... keys, scoped permissions, and rate limiting.",
       "AES-256-CBC encrypted GDPR snapshots, certified PDF reports, Sentry monitoring, and Playwright E2E tests.",
     ],
+    challenges: [
+      {
+        challenge: "Commit and line counts are easy to collect, but they can flatten very different kinds of work into one misleading total.",
+        solution: "The contribution view brings GitHub activity together with sprint and deliverable context, then uses Jain's Fairness Index as a comparison signal. The score is framed for review and discussion, not as an automatic grade.",
+      },
+      {
+        challenge: "A shared workspace needs useful collaboration data without making every member's data visible to every other role.",
+        solution: "Workspace roles, scoped developer API keys, and rate limiting define who can access each operation. Encrypted snapshots and audit-ready reports keep sensitive workspace data within explicit product flows.",
+      },
+    ],
     notes: [
-      "Built from a personal frustration: too many group projects where two people did all the work.",
-      "Read-only sample workspace available at contritrack.app/demo.",
+      "GitHub activity is evidence of visible work, not a complete measure of effort. Planning, research, reviews, and offline collaboration still need team context.",
+      "Fairness scores are intended to support reflection and evaluator conversations; they should not be treated as an automatic grade or a standalone judgment of a contributor.",
+      "The read-only sample workspace at contritrack.app/demo is available for exploring the product without joining a live team.",
     ],
   },
   {
@@ -135,9 +147,20 @@ export const projects: Project[] = [
       "👍/👎 feedback loop summarized into later evaluations; golden-set evaluation harness.",
       "48 offline pytest tests, API key auth with SHA-256 hashes, and an MCP server for any MCP host.",
     ],
+    challenges: [
+      {
+        challenge: "Running specialist agents in sequence made a styling request wait on work that could happen at the same time.",
+        solution: "The orchestrator runs independent checks together, gathers their context, and sends candidate looks to the evaluation judge for ranking and plain-language reasoning.",
+      },
+      {
+        challenge: "A request depends on external model providers, so a timeout or outage can interrupt the whole styling flow.",
+        solution: "Provider failover, a circuit breaker, and deterministic fallback give the service another path when a model is degraded. API key checks and schema validation keep requests and responses inside expected boundaries.",
+      },
+    ],
     notes: [
-      "The web studio uses a hand-written cream & ink editorial design system.",
-      "Designed to run as a REST API, an MCP tool server, or a standalone editorial studio.",
+      "Recommendations depend on wardrobe entries and external weather and model responses; the system cannot verify fit, fabric, or availability in person.",
+      "Provider access, latency, and model behavior can vary. Failover improves resilience, but cannot guarantee that every request will complete.",
+      "The MCP server exposes wardrobe and styling tools to compatible clients, so connect it only to assistants trusted with that information.",
     ],
   },
   {
@@ -171,9 +194,20 @@ export const projects: Project[] = [
       "Interactive anomaly heuristic playground with scenario presets: Institutional Squeeze, Flash Breakdown, Quiet Session.",
       "Browser-local session persistence; quotes use a warm cache with clearly marked synthetic fallbacks.",
     ],
+    challenges: [
+      {
+        challenge: "Updating a smooth, high-resolution chart alongside incoming quotes can make the browser do repeated rendering work.",
+        solution: "A custom canvas renderer draws the financial curves and schedules updates through requestAnimationFrame. This keeps chart rendering in a controlled loop instead of rebuilding a chart component for every quote.",
+      },
+      {
+        challenge: "Market data can be delayed, cached, or unavailable, while many open watchlists can trigger duplicate requests.",
+        solution: "The warm cache and optional Fastify/SSE path centralize updates and reduce duplicate polling. Clearly marked synthetic fallbacks keep the interface demonstrable when live quotes are unavailable.",
+      },
+    ],
     notes: [
-      "Market data comes from Yahoo Finance and may be delayed or cached; it is not a direct NSE/BSE exchange feed.",
-      "Selected as a Project Admin project for ECWoC ’26 (January 2027).",
+      "Intraday baselines and anomaly signals depend on the timestamps and coverage returned by the market data source; gaps or stale quotes can affect comparisons.",
+      "Simulation scenarios are provided for development and demonstration when live market data is unavailable. Simulated output should not be read as a live signal.",
+      "PulseMark is a monitoring and visualization project, not financial advice or an order execution system.",
     ],
   },
 ];

@@ -1,10 +1,18 @@
 <div align="center">
 
+<img src="./public/assets/manisa-mark.svg" alt="Manisa Nayak MN monogram" width="72" height="72" />
+
 # ManisaOS
 
 ### Editorial Portfolio · Full-Stack & AI Product Builder
 
 *An editorial personal portfolio for Manisa Nayak — built to present three flagship products, real experience, and selected credentials with restraint, typography, and craft.*
+
+<br/>
+
+[![Editorial hero preview](./public/assets/hero-preview.png)](https://manisaos.is-a.dev/)
+
+*The portfolio opens with the work and its point of view: no portrait in the hero.*
 
 <br/>
 
@@ -33,10 +41,10 @@ The palette is **Paper · Ink · Oxblood · Brass** (`#F5F0E6`, `#161411`, `#7A2
 | Feature | What it does |
 | --- | --- |
 | **Editorial brand system** | Paper/ink/oxblood/brass tokens, hairline rules, drop caps, controlled measure (`ch`), static paper grain |
-| **SplitText opening hero** | Staggered word reveal on the name, framed portrait in a brass-lit glass plate, positioning line and direct CTAs |
+| **SplitText opening hero** | Staggered name reveal, editorial positioning, founder note, and direct work and résumé links |
 | **Editorial index sections** | About with the five *What Drives Me* values, skills taxonomy, and a merged Journey (experience + leadership + credentials) |
 | **Three flagship case studies** | ContriTrack, STYLA, and PulseMark with real README-derived details, exact project thumbnails, live app + repository links |
-| **Dedicated case study routes** | `/work/contritrack`, `/work/styla`, `/work/pulsemark` — full-width pages with sticky metadata rail, architecture notes, constraints, and next-case navigation |
+| **Dedicated case study routes** | `/work/contritrack`, `/work/styla`, `/work/pulsemark` — full-width pages with architecture, engineering challenges and resolutions, constraints, and next-case navigation |
 | **Six selected certifications** | HackerRank, Kaggle × Google, McKinsey.org, Microsoft SQL AI Developer Associate, Oracle Agentic AI Foundations, Google for Startups |
 | **EmailJS contact form** | Four-field form (`user_name`, `user_email`, `subject`, `message`) with loading, success, and direct-email fallback states |
 | **Soft glass & glow interactions** | Translucent paper glass, oxblood border glow, light sheen sweep, spotlight hover, subtle click ripple |
@@ -64,7 +72,7 @@ graph TD
 
     subgraph Content ["Static Content & Assets"]
         Data["src/data/content.ts<br/>Identity · Projects · Experience · Certifications"]
-        Public["public/<br/>Portrait · 3 thumbnails · 4 certificate files"]
+        Public["public/<br/>Hero preview · MN brand mark · 3 project thumbnails · certificates"]
     end
 
     subgraph External ["External Services"]
@@ -136,12 +144,13 @@ Content lives in a single typed module: `src/data/content.ts` — identity, driv
 
 ## Screenshots
 
-| View | Preview |
+The hero image above is the current landing page preview. It uses the typography-led composition and contains no portrait.
+
+| Project | Preview |
 | --- | --- |
-| Hero & portrait | ![Portrait](./public/assets/portrait.png) |
-| ContriTrack thumbnail | ![ContriTrack](./public/assets/projects/contritrack-thumb.png) |
-| STYLA thumbnail | ![STYLA](./public/assets/projects/styla-thumb.png) |
-| PulseMark thumbnail | ![PulseMark](./public/assets/projects/pulsemark-thumb.png) |
+| ContriTrack | ![ContriTrack](./public/assets/projects/contritrack-thumb.png) |
+| STYLA | ![STYLA](./public/assets/projects/styla-thumb.png) |
+| PulseMark | ![PulseMark](./public/assets/projects/pulsemark-thumb.png) |
 
 ---
 

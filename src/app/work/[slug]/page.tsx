@@ -165,9 +165,31 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </section>
               </FadeContent>
 
+              {project.challenges && project.challenges.length > 0 ? (
+                <FadeContent trigger="scroll" duration={0.8}>
+                  <section className="border-t border-rule pt-6">
+                    <p className="editorial-kicker mb-4">04 · Engineering challenges & resolutions</p>
+                    <div className="space-y-6 editorial-measure">
+                      {project.challenges.map((c, idx) => (
+                        <div key={idx} className="space-y-2">
+                          <p className="font-serif italic text-lg text-oxblood leading-snug">
+                            Challenge: {c.challenge}
+                          </p>
+                          <p className="text-base leading-[1.8] text-ink-soft">
+                            <strong className="text-brass">Resolution:</strong> {c.solution}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </FadeContent>
+              ) : null}
+
               <FadeContent trigger="scroll" duration={0.8}>
                 <section className="border-t border-rule pt-6">
-                  <p className="editorial-kicker mb-4">04 · Notes & constraints</p>
+                  <p className="editorial-kicker mb-4">
+                    {project.challenges && project.challenges.length > 0 ? "05" : "04"} · Notes & constraints
+                  </p>
                   <ul className="list-disc pl-5 space-y-4 text-base leading-[1.8] text-ink-soft editorial-measure">
                     {project.notes.map((n) => <li key={n}>{n}</li>)}
                   </ul>
