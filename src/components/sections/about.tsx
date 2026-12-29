@@ -23,15 +23,6 @@ export function About() {
                 {identity.about}
               </p>
             </FadeContent>
-            <FadeContent delay={0.15} duration={0.8}>
-              <p className="editorial-measure mt-8 text-base leading-[1.8] text-ink-soft">
-                My work moves between product ownership and engineering: shaping the problem,
-                choosing a system boundary, integrating AI where it serves the product, and following
-                through on reliability. Maintaining SkillVerse adds another perspective — good
-                open-source work depends on clear issues, thoughtful reviews, and making it easier
-                for contributors to ship together.
-              </p>
-            </FadeContent>
           </div>
 
           <div className="lg:col-span-5">

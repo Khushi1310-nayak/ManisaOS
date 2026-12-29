@@ -39,8 +39,8 @@ export function Hero() {
               </p>
 
               <div className="mt-8 border-l-2 border-brass pl-4">
-                <p className="text-xs md:text-[13px] leading-relaxed tracking-wide text-ink-soft">
-                  {identity.credentialsLine}
+                <p className="text-sm md:text-base font-semibold leading-relaxed tracking-wide text-ink">
+                  {identity.heroStatement}
                 </p>
                 <p className="font-serif italic text-lg text-oxblood mt-2">
                   {identity.founderNote}

@@ -2,11 +2,10 @@ export const identity = {
   name: "Manisa Nayak",
   monogram: "M",
   roleLine: "AI Builder • Full Stack Developer • Problem Solver",
-  credentialsLine:
-    "Aspiring Software Engineer | Full-Stack Developer | Project Admin (ECWoC’26) | Open Source Contributor & Project Admin ECSoC’26",
+  heroStatement: "Building products. Engineering solutions. Exploring AI.",
   founderNote: "Founder of ContriTrack · Open-source Project Admin",
   about:
-    "I build across three different problems: fair credit for team software in ContriTrack, wardrobe-aware AI styling in STYLA, and session-based market monitoring in PulseMark. I also maintain SkillVerse, where I review contributor work and help a large learning platform evolve. Across each project, I take ownership from the product question through architecture, implementation, and the decisions that make the system dependable.",
+    "I build products end to end: ContriTrack for fair collaboration, STYLA for wardrobe-aware styling, and PulseMark for market monitoring. I also maintain SkillVerse and help contributors ship useful improvements.",
   email: "khushinayak127@gmail.com",
   github: "https://github.com/Khushi1310-nayak",
   linkedin: "https://www.linkedin.com/in/manisa-nayak-185bb5378/",
@@ -18,20 +17,24 @@ export const identity = {
 
 export const drives = [
   {
-    title: "Three product domains",
-    body: "ContriTrack, STYLA, and PulseMark take on collaboration fairness, personal styling, and changing market conditions.",
+    title: "Curiosity",
+    body: "I love exploring new technologies and understanding how things work.",
   },
   {
-    title: "AI with a job to do",
-    body: "I use agent orchestration and model integrations where they help explain a sprint or turn wardrobe, weather, and occasion into useful outfit choices.",
+    title: "Impact",
+    body: "Building solutions that solve real problems and create real value.",
   },
   {
-    title: "Open-source stewardship",
-    body: "As a SkillVerse maintainer and ECSoC project admin, I review changes, work through contributor issues, and help keep shared features reliable.",
+    title: "Growth",
+    body: "Constantly learning, evolving and becoming a better version of myself.",
   },
   {
-    title: "End-to-end ownership",
-    body: "I work across problem framing, architecture, interface, integrations, testing, and launch constraints instead of stopping at a feature mock-up.",
+    title: "Creativity",
+    body: "I believe the best solutions blend logic with imagination.",
+  },
+  {
+    title: "Community",
+    body: "Sharing knowledge, building together, and contributing to open source.",
   },
 ];
 
