@@ -184,22 +184,55 @@
   }
 }
 
-@media (pointer: fine) {
-  html.has-editorial-cursor,
-  html.has-editorial-cursor a,
-  html.has-editorial-cursor button,
-  html.has-editorial-cursor [role="button"] {
-    cursor: none !important;
+@layer base {
+  html,
+  body {
+    cursor: default;
   }
-  html.has-editorial-cursor input,
-  html.has-editorial-cursor textarea {
-    cursor: text !important;
+  a[href],
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    cursor: text;
+  }
+}
+
+.click-ripple {
+  position: fixed;
+  z-index: 9998;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(122, 35, 48, 0.55);
+  box-shadow: 0 0 14px -4px rgba(122, 35, 48, 0.45);
+  pointer-events: none;
+  animation: editorial-click-ripple 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes editorial-click-ripple {
+  from {
+    opacity: 0.65;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .editorial-sheen::after,
-  .editorial-glow {
+  .editorial-glow,
+  .click-ripple {
+    animation: none;
     transition: none;
+    display: none;
   }
 }

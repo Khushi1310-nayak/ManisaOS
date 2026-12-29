@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { EditorialCursor } from "@/components/editorial-cursor";
+import { ClickFeedback } from "@/components/click-feedback";
 import { ScrollProgress } from "@/components/scroll-progress";
 import "./globals.css";
 
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ScrollProgress />
-        <EditorialCursor />
+        <ClickFeedback />
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>

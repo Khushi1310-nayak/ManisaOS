@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { SoundToggle } from "@/components/click-feedback";
 import { identity } from "@/data/content";
 
 export function SiteFooter() {
@@ -16,6 +17,7 @@ export function SiteFooter() {
           </span>
         </div>
         <div className="flex items-center gap-6 text-xs tracking-wide uppercase">
+          <SoundToggle />
           <a href={identity.github} target="_blank" rel="noreferrer" className="hover:text-oxblood transition-colors inline-flex items-center gap-1">
             GitHub <ArrowUpRight className="size-3" />
           </a>
