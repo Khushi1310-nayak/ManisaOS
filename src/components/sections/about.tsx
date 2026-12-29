@@ -12,8 +12,8 @@ export function About() {
         <SectionHeading
           number="01"
           kicker="About"
-          title="A builder with"
-          italic="curiosity."
+          title="Products, open source"
+          italic="& applied AI."
         />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -25,9 +25,11 @@ export function About() {
             </FadeContent>
             <FadeContent delay={0.15} duration={0.8}>
               <p className="editorial-measure mt-8 text-base leading-[1.8] text-ink-soft">
-                From leading open-source communities to shipping AI-powered products, I care about
-                the details that make software feel considered — clear structure, honest constraints,
-                and interfaces that respect the person using them.
+                My work moves between product ownership and engineering: shaping the problem,
+                choosing a system boundary, integrating AI where it serves the product, and following
+                through on reliability. Maintaining SkillVerse adds another perspective — good
+                open-source work depends on clear issues, thoughtful reviews, and making it easier
+                for contributors to ship together.
               </p>
             </FadeContent>
           </div>

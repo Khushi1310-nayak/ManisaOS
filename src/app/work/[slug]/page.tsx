@@ -162,6 +162,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <ul className="list-disc pl-5 space-y-4 text-base leading-[1.8] text-ink-soft editorial-measure">
                     {project.details.map((d) => <li key={d}>{d}</li>)}
                   </ul>
+                  <div className="mt-10 border-t border-rule/70 pt-5">
+                    <p className="editorial-kicker mb-4">System flow</p>
+                    <ol className="grid grid-cols-1 gap-0 sm:grid-cols-2">
+                      {project.architecture.map((step, idx) => (
+                        <li key={step.label} className="border-t border-rule/70 py-4 pr-5 sm:odd:mr-5">
+                          <div className="mb-2 flex items-baseline gap-3">
+                            <span className="font-mono text-[11px] text-brass">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <h3 className="font-serif text-xl text-ink">{step.label}</h3>
+                          </div>
+                          <p className="text-sm leading-[1.75] text-ink-soft">{step.detail}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                 </section>
               </FadeContent>
 

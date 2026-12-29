@@ -72,15 +72,86 @@ export function Journey() {
                     {item.summary}
                   </p>
                   {item.facts ? (
-                    <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 border-t border-rule/70 pt-4">
-                      {item.facts.map((f) => (
-                        <div key={f.label} className="flex items-baseline gap-2">
-                          <span className="font-serif text-2xl text-oxblood">{f.value}</span>
-                          <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                            {f.label}
-                          </span>
+                    <div className="mt-5 border-t border-rule/70 pt-4">
+                      <p className="editorial-kicker mb-3">SkillVerse repository activity</p>
+                      <div className="flex flex-wrap gap-x-8 gap-y-2">
+                        {item.facts.map((f) => (
+                          <div key={f.label} className="flex items-baseline gap-2">
+                            <span className="font-serif text-2xl text-oxblood">{f.value}</span>
+                            <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                              {f.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  {item.caseStudy ? (
+                    <div className="mt-6 border-t border-rule/70 pt-5">
+                      <p className="editorial-kicker mb-2">Maintainer case study</p>
+                      <p className="text-sm leading-[1.8] text-ink-soft editorial-measure">
+                        {item.caseStudy.repository}
+                      </p>
+                      <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <div>
+                          <p className="editorial-kicker mb-2">Responsibilities</p>
+                          <ul className="list-disc space-y-2 pl-5 text-sm leading-[1.75] text-ink-soft">
+                            {item.caseStudy.responsibilities.map((responsibility) => (
+                              <li key={responsibility}>{responsibility}</li>
+                            ))}
+                          </ul>
                         </div>
-                      ))}
+                        <div>
+                          <p className="editorial-kicker mb-2">How I reviewed contributions</p>
+                          <p className="text-sm leading-[1.75] text-ink-soft">
+                            {item.caseStudy.reviewApproach}
+                          </p>
+                          <div className="mt-3 flex flex-col items-start gap-2">
+                            {item.caseStudy.reviewedWork.map((review) => (
+                              <a
+                                key={review.href}
+                                href={review.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="editorial-link inline-flex items-center gap-1.5 text-xs text-oxblood hover:underline underline-offset-4"
+                              >
+                                {review.title} <ArrowUpRight className="size-3" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-5 border-l-2 border-brass pl-4">
+                        <p className="editorial-kicker mb-2">A difficult technical decision</p>
+                        <h4 className="font-serif text-xl text-ink">
+                          {item.caseStudy.technicalDecision.title}
+                        </h4>
+                        <p className="mt-2 text-sm leading-[1.75] text-ink-soft">
+                          {item.caseStudy.technicalDecision.detail}
+                        </p>
+                        <a
+                          href={item.caseStudy.technicalDecision.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="editorial-link mt-3 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-oxblood hover:underline underline-offset-4"
+                        >
+                          Read the pull request <ArrowUpRight className="size-3.5" />
+                        </a>
+                      </div>
+                      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div>
+                          <p className="editorial-kicker mb-2">What I learned</p>
+                          <p className="text-sm leading-[1.75] text-ink-soft">
+                            {item.caseStudy.learning}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="editorial-kicker mb-2">Constraint to keep in view</p>
+                          <p className="text-sm leading-[1.75] text-ink-soft">
+                            {item.caseStudy.constraint}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   ) : null}
                   {item.extra ? (

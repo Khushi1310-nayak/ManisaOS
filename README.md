@@ -38,7 +38,7 @@ The palette is **Paper · Ink · Oxblood · Brass** (`#F5F0E6`, `#161411`, `#7A2
 | --- | --- |
 | **Editorial brand system** | Paper/ink/oxblood/brass tokens, hairline rules, drop caps, controlled measure (`ch`), static paper grain |
 | **SplitText opening hero** | Staggered name reveal, editorial positioning, founder note, and direct work and résumé links |
-| **Editorial index sections** | About with the five *What Drives Me* values, skills taxonomy, and a merged Journey (experience + leadership + credentials) |
+| **Editorial index sections** | About focused on three product domains, applied AI, open-source stewardship, and product ownership; skills taxonomy; and a merged Journey (experience + leadership + credentials) |
 | **Three flagship case studies** | ContriTrack, STYLA, and PulseMark with real README-derived details, exact project thumbnails, live app + repository links |
 | **Dedicated case study routes** | `/work/contritrack`, `/work/styla`, `/work/pulsemark` — full-width pages with architecture, engineering challenges and resolutions, constraints, and next-case navigation |
 | **Six selected certifications** | HackerRank, Kaggle × Google, McKinsey.org, Microsoft SQL AI Developer Associate, Oracle Agentic AI Foundations, Google for Startups |

@@ -4,9 +4,9 @@ export const identity = {
   roleLine: "AI Builder • Full Stack Developer • Problem Solver",
   credentialsLine:
     "Aspiring Software Engineer | Full-Stack Developer | Project Admin (ECWoC’26) | Open Source Contributor & Project Admin ECSoC’26",
-  founderNote: "Founder, ContriTrack — launching soon",
+  founderNote: "Founder of ContriTrack · Open-source Project Admin",
   about:
-    "I'm Manisa, a passionate developer and AI enthusiast who loves turning ideas into intelligent, meaningful, and impactful digital experiences.",
+    "I build across three different problems: fair credit for team software in ContriTrack, wardrobe-aware AI styling in STYLA, and session-based market monitoring in PulseMark. I also maintain SkillVerse, where I review contributor work and help a large learning platform evolve. Across each project, I take ownership from the product question through architecture, implementation, and the decisions that make the system dependable.",
   email: "khushinayak127@gmail.com",
   github: "https://github.com/Khushi1310-nayak",
   linkedin: "https://www.linkedin.com/in/manisa-nayak-185bb5378/",
@@ -18,24 +18,20 @@ export const identity = {
 
 export const drives = [
   {
-    title: "Curiosity",
-    body: "I love exploring new technologies and understanding how things work.",
+    title: "Three product domains",
+    body: "ContriTrack, STYLA, and PulseMark take on collaboration fairness, personal styling, and changing market conditions.",
   },
   {
-    title: "Impact",
-    body: "Building solutions that solve real problems and create real value.",
+    title: "AI with a job to do",
+    body: "I use agent orchestration and model integrations where they help explain a sprint or turn wardrobe, weather, and occasion into useful outfit choices.",
   },
   {
-    title: "Growth",
-    body: "Constantly learning, evolving and becoming a better version of myself.",
+    title: "Open-source stewardship",
+    body: "As a SkillVerse maintainer and ECSoC project admin, I review changes, work through contributor issues, and help keep shared features reliable.",
   },
   {
-    title: "Creativity",
-    body: "I believe the best solutions blend logic with imagination.",
-  },
-  {
-    title: "Community",
-    body: "Sharing knowledge, building together, and contributing to open source.",
+    title: "End-to-end ownership",
+    body: "I work across problem framing, architecture, interface, integrations, testing, and launch constraints instead of stopping at a feature mock-up.",
   },
 ];
 
@@ -43,7 +39,8 @@ export const skillGroups = [
   { label: "Frontend", items: ["Next.js", "TypeScript", "React", "Tailwind CSS"] },
   { label: "Backend", items: ["Node.js", "Express.js", "REST APIs", "Firebase"] },
   { label: "Database", items: ["Supabase", "MySQL", "PostgreSQL"] },
-  { label: "Cloud", items: ["AWS"] },
+  { label: "AI Engineering", items: ["MCP", "Agent Orchestration", "Prompt Engineering"] },
+  { label: "Cloud & Tools", items: ["AWS", "GitHub", "Vercel"] },
   { label: "Languages", items: ["Java", "Python", "JavaScript"] },
 ];
 
@@ -63,6 +60,7 @@ export type Project = {
   built: string;
   stack: string[];
   details: string[];
+  architecture: { label: string; detail: string }[];
   notes: string[];
   challenges?: { challenge: string; solution: string }[];
 };
@@ -76,7 +74,7 @@ export const projects: Project[] = [
     thesis:
       "An honest measure of who actually built the work — not just who was listed on the team.",
     role: "Founder & Full-Stack Developer",
-    status: "Launching soon",
+    status: "Public Launch Pending",
     live: "https://www.contritrack.app",
     repo: "https://github.com/Khushi1310-nayak/ContriTrack",
     image: "/assets/projects/contritrack-thumb.png",
@@ -99,6 +97,24 @@ export const projects: Project[] = [
       "AI sprint analysis, burnout signals, and stress monitoring via OpenRouter with a monthly spend cap.",
       "Developer REST API with SHA-256 hashed ct_live_... keys, scoped permissions, and rate limiting.",
       "AES-256-CBC encrypted GDPR snapshots, certified PDF reports, Sentry monitoring, and Playwright E2E tests.",
+    ],
+    architecture: [
+      {
+        label: "Product and access",
+        detail: "The Next.js 16 app, server actions, and API routes run on Vercel. Firebase Auth, Admin SDK session verification, and the app-managed 2FA gate protect workspace access.",
+      },
+      {
+        label: "Workspace data",
+        detail: "Prisma reads and writes the main workspace data in Supabase PostgreSQL, with Firestore used as a cache for selected data.",
+      },
+      {
+        label: "GitHub telemetry",
+        detail: "Octokit sync and signed GitHub webhooks bring repository, collaborator, commit, pull request, and issue activity into the application before analytics are recalculated.",
+      },
+      {
+        label: "Insights and outputs",
+        detail: "OpenRouter supports sprint and workload insights; the dashboard, PDF/CSV reports, scoped developer API, Razorpay plan flow, and SMTP/Web Push notifications handle product outputs and operations.",
+      },
     ],
     challenges: [
       {
@@ -146,6 +162,24 @@ export const projects: Project[] = [
       "👍/👎 feedback loop summarized into later evaluations; golden-set evaluation harness.",
       "48 offline pytest tests, API key auth with SHA-256 hashes, and an MCP server for any MCP host.",
     ],
+    architecture: [
+      {
+        label: "Three entry points",
+        detail: "The Next.js studio and HTTP clients use the FastAPI backend with X-API-Key authentication. MCP hosts connect through the stdio MCP server, which calls the same orchestrator.",
+      },
+      {
+        label: "Sequential agent flow",
+        detail: "The orchestrator assembles wardrobe, trend, weather, color, and event context, creates outfit candidates, adds accessories, then evaluates and ranks the completed looks.",
+      },
+      {
+        label: "Models and external context",
+        detail: "The LLM client routes among Gemini, Groq, and OpenRouter with fallback and a circuit breaker. Open-Meteo supplies weather context; vision tagging uses Gemini multimodal input.",
+      },
+      {
+        label: "Memory and storage",
+        detail: "SQLite is the default store, Supabase PostgreSQL is optional, and wardrobe uploads use local media storage. Outfit history and feedback feed later recommendations.",
+      },
+    ],
     challenges: [
       {
         challenge: "Each styling decision depends on context from several specialists, and missing that context can make the final outfit or explanation feel ungrounded.",
@@ -178,11 +212,11 @@ export const projects: Project[] = [
     problem:
       "Standard watchlists show only daily change. A stock that jumped +3% at open and stayed flat all day looks identical to one that just broke down on 4x volume.",
     built:
-      "An event-driven change engine that diffs live Yahoo Finance quotes against a saved session baseline (T₀), scores anomalies across price, volume, range breaches, and VWAP deviation, and surfaces them in an Attention Desk with plain-language rationale.",
+      "An event-driven market watchlist that compares delay-gated quotes with a saved session baseline (T₀), scores anomalies across price, volume, range breaches, and VWAP deviation, and surfaces them in an Attention Desk with plain-language rationale.",
     stack: [
       "Next.js 14",
       "TypeScript",
-      "Yahoo Finance",
+      "Equibles / Yahoo Finance fallback",
       "Catmull-Rom SVG Chart",
       "Optional Fastify / SSE",
     ],
@@ -192,6 +226,24 @@ export const projects: Project[] = [
       "Continuous SVG spline chart with crosshair scrubbing, volume histogram, and T₀ reference line.",
       "Interactive anomaly heuristic playground with scenario presets: Institutional Squeeze, Flash Breakdown, Quiet Session.",
       "Browser-local session persistence; quotes use a warm cache with clearly marked synthetic fallbacks.",
+    ],
+    architecture: [
+      {
+        label: "Default web path",
+        detail: "The Next.js browser app polls its same-origin API routes about every three seconds while visible. The shared evaluator compares returned market data with the browser's saved T₀ baseline.",
+      },
+      {
+        label: "Market data",
+        detail: "Next.js API routes request Equibles quotes and bars behind a 15-minute asOf delay gate, then use Yahoo Finance as the fallback provider.",
+      },
+      {
+        label: "Failure handling",
+        detail: "Per-process caches can serve stale quotes when providers fail; if no usable cache or history exists, the app marks generated synthetic data as a fallback.",
+      },
+      {
+        label: "Optional service mode",
+        detail: "A separate Fastify REST/SSE service supports external API mode. Redis and Prisma are optional there; they are not dependencies of the default Vercel web path.",
+      },
     ],
     challenges: [
       {
@@ -258,7 +310,32 @@ export const experience: Experience[] = [
   },
 ];
 
-export const openSource = [
+type LeadershipCaseStudy = {
+  repository: string;
+  responsibilities: string[];
+  reviewApproach: string;
+  reviewedWork: { title: string; href: string }[];
+  technicalDecision: {
+    title: string;
+    detail: string;
+    href: string;
+  };
+  learning: string;
+  constraint: string;
+};
+
+type OpenSourceItem = {
+  program: string;
+  role: string;
+  summary: string;
+  facts: { label: string; value: string }[] | null;
+  link: string;
+  linkLabel: string;
+  extra: string | null;
+  caseStudy?: LeadershipCaseStudy;
+};
+
+export const openSource: OpenSourceItem[] = [
   {
     program: "ECSoC ’26 · Elite Coders Summer of Code",
     role: "Project Admin — SkillVerse",
@@ -273,6 +350,37 @@ export const openSource = [
     link: "https://github.com/Khushi1310-nayak/SkillVerse",
     linkLabel: "View SkillVerse",
     extra: "Also contributed to other repositories during ECSoC ’26.",
+    caseStudy: {
+      repository:
+        "SkillVerse is a React learning platform for programming, data structures and algorithms, and design. It brings together a course library, an in-browser coding playground, algorithm visualizers, pair programming, and interview preparation, with Firebase services behind account and community features.",
+      responsibilities: [
+        "Maintained the repository during ECSoC and helped contributors move focused changes from assigned issues through review and merge.",
+        "Reviewed contributor pull requests and approved work after checking the behavior, affected service and permission paths, and project build expectations.",
+        "Personally worked on pair programming, community code review access, authentication fallbacks, documentation, and production bundle splitting.",
+      ],
+      reviewApproach:
+        "I used the contribution rules to check issue ownership and PR scope, then traced the change through its UI, service calls, and Firestore rules. I checked the stated verification and CI/build outcome before approval, especially when a change crossed client identity and database permissions.",
+      reviewedWork: [
+        {
+          title: "Interactive algorithm visualizer · PR #379",
+          href: "https://github.com/Khushi1310-nayak/SkillVerse/pull/379",
+        },
+        {
+          title: "Weak-topic course recommendations · PR #380",
+          href: "https://github.com/Khushi1310-nayak/SkillVerse/pull/380",
+        },
+      ],
+      technicalDecision: {
+        title: "Pair-session creation and Firestore permissions · PR #375",
+        detail:
+          "Pair sessions needed to open from shared links, but creation also made a second updateDoc write to store the generated ID, which Firestore rules rejected. I removed that extra write and returned the ID from addDoc directly; session creation stayed authenticated while reads supported link-based joining.",
+        href: "https://github.com/Khushi1310-nayak/SkillVerse/pull/375",
+      },
+      learning:
+        "Maintaining a shared codebase taught me to review the complete path, not just the component: identity, Firestore rules, and follow-up writes can make a feature fail after the UI appears correct. Clear issue scope and specific review feedback also help contributors deliver changes that fit the existing architecture.",
+      constraint:
+        "Pair-session documents are readable by anyone who knows the session ID to support link-based joining; creation remains authenticated. That is a v1 access tradeoff, and the shared-link model needs careful permission review as the feature grows.",
+    },
   },
   {
     program: "ECWoC ’26 · Elite Coders Winter of Code",
