@@ -178,7 +178,18 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
+export type Experience = {
+  role: string;
+  org: string;
+  type: string;
+  period: string;
+  location: string;
+  bullets: string[];
+  tags: string[];
+  links?: { label: string; href: string }[];
+};
+
+export const experience: Experience[] = [
   {
     role: "Front-end AI Engineering Intern",
     org: "Flyrank AI",
@@ -205,6 +216,12 @@ export const experience = [
       "Gained deep hands-on experience with Azure cloud services, deployment workflows, and Microsoft Copilot integrations.",
     ],
     tags: ["Microsoft Azure", "AI Integration", "Cloud Deployment", "Copilot"],
+    links: [
+      {
+        label: "Azure Internship Certificate",
+        href: "/certificates/pdf/Microsoft Internship Certificate.pdf",
+      },
+    ],
   },
 ];
 

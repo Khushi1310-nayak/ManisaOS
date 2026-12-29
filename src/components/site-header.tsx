@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Magnet from "@/components/Magnet";
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import { identity } from "@/data/content";
 
@@ -55,13 +54,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Magnet magnetStrength={0.22} padding={14} className="hidden sm:block">
-            <Button asChild variant="editorial-solid" className="h-10 px-5 text-xs">
-              <Link href="#contact">
-                Let&apos;s Talk <ArrowUpRight className="ml-1.5 size-3.5 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
-              </Link>
-            </Button>
-          </Magnet>
+          <Button asChild variant="editorial-solid" className="hidden sm:inline-flex h-10 px-5 text-xs">
+            <Link href="#contact">
+              Let&apos;s Talk <ArrowUpRight className="ml-1.5 size-3.5" />
+            </Link>
+          </Button>
 
           <Sheet>
             <SheetTrigger asChild>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { identity } from "@/data/content";
 
 export function SiteFooter() {
@@ -23,7 +23,7 @@ export function SiteFooter() {
             LinkedIn <ArrowUpRight className="size-3" />
           </a>
           <Link href="#home" className="hover:text-oxblood transition-colors inline-flex items-center gap-1">
-            Top <ArrowUp className="size-3" />
+            Top <ArrowUpRight className="size-3 rotate-180" />
           </Link>
         </div>
       </div>

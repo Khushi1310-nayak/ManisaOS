@@ -47,7 +47,7 @@ function ProjectCaseStudy({ project }: { project: Project }) {
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
             <Button asChild variant="editorial-solid" className="h-11 px-5 text-xs">
               <a href={project.live} target="_blank" rel="noreferrer">
-                Live System <ArrowUpRight className="ml-2 size-3.5 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
+                Live System <ArrowUpRight className="ml-2 size-3.5" />
               </a>
             </Button>
             <Button asChild variant="editorial" className="h-11 px-5 text-xs">
@@ -58,7 +58,7 @@ function ProjectCaseStudy({ project }: { project: Project }) {
             <Button asChild variant="ghost" className="rounded-none h-11 px-3 text-ink hover:text-oxblood hover:bg-oxblood/5 tracking-[0.12em] uppercase text-xs editorial-link">
               <Link href={`/work/${project.slug}`}>
                 <BookOpen className="mr-2 size-3.5" /> Case Study
-                <ArrowUpRight className="ml-1.5 size-3.5 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
+                <ArrowUpRight className="ml-1.5 size-3.5" />
               </Link>
             </Button>
           </div>
@@ -113,7 +113,7 @@ export function Projects() {
           description="Flagship work from first problem statement through shipped architecture. Each one solves a specific, real friction."
           aside={
             <Link href={identity.github} className="editorial-link hover:text-oxblood underline underline-offset-4">
-              All repositories →
+              All repositories <ArrowUpRight className="inline size-3.5" />
             </Link>
           }
         />

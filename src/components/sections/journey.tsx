@@ -1,12 +1,6 @@
 "use client";
 
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import FadeContent from "@/components/FadeContent";
 import SpotlightCard from "@/components/SpotlightCard";
 import { SectionHeading } from "@/components/section-heading";
@@ -28,34 +22,43 @@ export function Journey() {
           {/* Experience + Open Source */}
           <div className="lg:col-span-7">
             <p className="editorial-kicker mb-5">Experience</p>
-            <Accordion type="multiple" defaultValue={["exp-0"]} className="border-t border-rule">
-              {experience.map((item, i) => (
-                <AccordionItem key={item.org} value={`exp-${i}`} className="border-b border-rule">
-                  <AccordionTrigger className="hover:no-underline py-6 group text-left">
-                    <div className="grid grid-cols-12 gap-3 w-full items-baseline pr-4">
-                      <span className="col-span-12 md:col-span-7">
-                        <span className="block font-serif text-2xl md:text-3xl text-ink group-hover:text-oxblood transition-colors">
-                          {item.role}
-                        </span>
-                        <span className="block text-sm text-ink-soft mt-1">{item.org}</span>
-                      </span>
-                      <span className="col-span-12 md:col-span-5 md:text-right text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                        {item.period} · {item.location}
-                      </span>
+            <div className="border-t border-rule">
+              {experience.map((item) => (
+                <div key={item.org} className="border-b border-rule py-6">
+                  <div className="grid grid-cols-12 gap-3 items-baseline">
+                    <div className="col-span-12 md:col-span-7">
+                      <h3 className="font-serif text-2xl md:text-3xl text-ink">{item.role}</h3>
+                      <p className="text-sm text-ink-soft mt-1">{item.org}</p>
                     </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-7">
-                    <p className="editorial-kicker mb-3">{item.type}</p>
-                    <ul className="list-disc pl-5 space-y-3 text-sm leading-[1.8] text-ink-soft editorial-measure">
-                      {item.bullets.map((b) => <li key={b}>{b}</li>)}
-                    </ul>
-                    <p className="mt-5 text-xs tracking-wide text-muted-foreground">
-                      {item.tags.join("  ·  ")}
+                    <p className="col-span-12 md:col-span-5 md:text-right text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                      {item.period} · {item.location}
                     </p>
-                  </AccordionContent>
-                </AccordionItem>
+                  </div>
+                  <p className="editorial-kicker mt-5 mb-3">{item.type}</p>
+                  <ul className="list-disc pl-5 space-y-3 text-sm leading-[1.8] text-ink-soft editorial-measure">
+                    {item.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                  <p className="mt-5 text-xs tracking-wide text-muted-foreground">
+                    {item.tags.join("  ·  ")}
+                  </p>
+                  {item.links?.length ? (
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule/70 pt-4">
+                      {item.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target={link.href.startsWith("http") ? "_blank" : undefined}
+                          rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                          className="editorial-link inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-oxblood hover:underline underline-offset-4"
+                        >
+                          {link.label} <ArrowUpRight className="size-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               ))}
-            </Accordion>
+            </div>
 
             <p className="editorial-kicker mt-14 mb-5">Open Source Leadership</p>
             <div className="border-t border-rule">

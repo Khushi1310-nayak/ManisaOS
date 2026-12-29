@@ -75,7 +75,7 @@ export function Contact() {
               className="group inline-flex items-baseline gap-2 font-serif text-[clamp(1.5rem,2.6vw,2.25rem)] text-ink hover:text-oxblood transition-colors break-all"
             >
               {identity.email}
-              <ArrowUpRight className="size-5 shrink-0 translate-y-[-2px] group-hover:translate-x-1 group-hover:translate-y-[-5px] transition-transform" />
+              <ArrowUpRight className="size-5 shrink-0" />
             </a>
 
             <div className="mt-10 border-t border-rule">
@@ -209,7 +209,7 @@ export function Contact() {
                       {status === "sending" ? (
                         <>Sending <Loader2 className="ml-2 size-4 animate-spin" /></>
                       ) : (
-                        <>Send Message <Send className="ml-2 size-3.5 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" /></>
+                        <>Send Message <Send className="ml-2 size-3.5" /></>
                       )}
                     </Button>
                   </form>

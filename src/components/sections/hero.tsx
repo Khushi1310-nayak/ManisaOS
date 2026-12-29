@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SplitText from "@/components/SplitText";
 import FadeContent from "@/components/FadeContent";
 import SpotlightCard from "@/components/SpotlightCard";
 import Noise from "@/components/Noise";
-import Magnet from "@/components/Magnet";
 import { identity } from "@/data/content";
 
 export function Hero() {
@@ -54,20 +53,16 @@ export function Hero() {
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Magnet magnetStrength={0.2} padding={18}>
-                  <Button asChild variant="editorial-solid" className="h-12 px-7 text-xs">
-                    <Link href="#work">
-                      Explore Selected Work <ArrowDownRight className="ml-2 size-4 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:translate-y-0.5" />
-                    </Link>
-                  </Button>
-                </Magnet>
-                <Magnet magnetStrength={0.2} padding={18}>
-                  <Button asChild variant="editorial" className="h-12 px-7 text-xs">
-                    <a href={identity.resumeUrl} target="_blank" rel="noreferrer">
-                      Download Résumé <Download className="ml-2 size-3.5 transition-transform duration-300 group-hover/button:translate-y-0.5" />
-                    </a>
-                  </Button>
-                </Magnet>
+                <Button asChild variant="editorial-solid" className="h-12 px-7 text-xs">
+                  <Link href="#work">
+                    Explore Selected Work <ArrowUpRight className="ml-2 size-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="editorial" className="h-12 px-7 text-xs">
+                  <a href={identity.resumeUrl} target="_blank" rel="noreferrer">
+                    Download Résumé <Download className="ml-2 size-3.5" />
+                  </a>
+                </Button>
               </div>
             </FadeContent>
           </div>
@@ -112,7 +107,7 @@ export function Hero() {
         <div className="mt-16 md:mt-20 border-t border-rule pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
           <span>ContriTrack · STYLA · PulseMark</span>
           <a href="#about" className="inline-flex items-center gap-2 text-oxblood hover:underline underline-offset-4">
-            Read the story <ArrowDownRight className="size-3.5" />
+            Read the story <ArrowUpRight className="size-3.5" />
           </a>
         </div>
       </div>

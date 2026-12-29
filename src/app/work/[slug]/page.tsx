@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FadeContent from "@/components/FadeContent";
 import GlareHover from "@/components/GlareHover";
@@ -46,7 +46,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             href="/#work"
             className="editorial-link inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-oxblood"
           >
-            <ArrowLeft className="size-3.5" /> Back to selected work
+            <ArrowUpRight className="size-3.5 rotate-180" /> Back to selected work
           </Link>
 
           <div className="mt-10 border-t border-rule pt-8">
@@ -66,7 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild variant="editorial-solid" className="h-11 px-6 text-xs">
                 <a href={project.live} target="_blank" rel="noreferrer">
-                  Live System <ArrowUpRight className="ml-2 size-3.5 transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
+                  Live System <ArrowUpRight className="ml-2 size-3.5" />
                 </a>
               </Button>
               <Button asChild variant="editorial" className="h-11 px-6 text-xs">
@@ -184,7 +184,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </Link>
             </div>
             <Link href="/#work" className="editorial-link text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-oxblood">
-              All selected work →
+              All selected work <ArrowUpRight className="inline size-3.5" />
             </Link>
           </div>
         </div>

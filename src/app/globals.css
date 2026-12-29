@@ -157,7 +157,6 @@
     border-color: rgba(122, 35, 48, 0.88);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
       0 0 0 1px rgba(122, 35, 48, 0.16), 0 0 28px -6px rgba(122, 35, 48, 0.45);
-    transform: translateY(-1px);
   }
   .editorial-sheen {
     position: relative;
@@ -181,10 +180,7 @@
     transform: translateX(130%);
   }
   .editorial-link {
-    transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-  }
-  .editorial-link:hover {
-    transform: translateY(-1px);
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
 }
 
