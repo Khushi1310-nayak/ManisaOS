@@ -17,19 +17,19 @@ export const identity = {
 export const aboutPoints = [
   {
     title: "Three products",
-    body: "ContriTrack for fair collaboration, STYLA for wardrobe-aware styling, and PulseMark for market monitoring.",
+    body: "I build for very different needs: ContriTrack makes team contributions easier to understand, STYLA brings a person’s wardrobe into outfit discovery, and PulseMark monitors market movement by session. Moving between them pushes me to start with the problem and shape the product around it.",
   },
   {
     title: "AI in practice",
-    body: "Multi-agent styling in STYLA and AI-assisted sprint insights in ContriTrack, shaped around specific product needs.",
+    body: "I use AI where it can make the experience more useful. STYLA coordinates multiple agents to turn wardrobe context into styling ideas, while ContriTrack uses AI to help surface sprint insights. In both, model output has to work alongside product rules and the rest of the application.",
   },
   {
     title: "Open-source leadership",
-    body: "SkillVerse maintainer and ECSoC project admin, reviewing contributor work and helping shared features move forward.",
+    body: "At SkillVerse, I maintain a large learning platform and review contributor pull requests. I check changes against the issue scope and follow technical decisions through the UI, service behavior, and Firestore rules. As an ECSoC project admin, I help contributors move from a first contribution to a well-reviewed merge.",
   },
   {
     title: "End-to-end ownership",
-    body: "From defining the problem and architecture through implementation, integrations, and launch readiness.",
+    body: "My work starts with clarifying the user problem and deciding where the system boundaries should sit. I carry that through implementation, data and service integrations, and the failure cases that affect reliability. I stay close to the product until its core flows are ready to launch.",
   },
 ];
 
