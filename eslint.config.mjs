@@ -12,6 +12,20 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored ReactBits components (installed from reactbits.dev registry)
+    "src/components/SplitText.tsx",
+    "src/components/BlurText.tsx",
+    "src/components/ScrollReveal.tsx",
+    "src/components/AnimatedContent.tsx",
+    "src/components/SpotlightCard.tsx",
+    "src/components/Noise.tsx",
+    "src/components/FadeContent.tsx",
+    "src/components/TiltedCard.tsx",
+    "src/components/GlareHover.tsx",
+    "src/components/Magnet.tsx",
+    "src/components/ShinyText.tsx",
+    "src/components/ScrollFloat.tsx",
+    "src/components/MaskedHeading.tsx",
   ]),
 ]);
 

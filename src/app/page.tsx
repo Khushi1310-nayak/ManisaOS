@@ -1,34 +1,27 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { AboutSection } from "@/components/sections/about/AboutSection";
-import { ProjectsSection } from "@/components/sections/projects/ProjectsSection";
-import { SkillsSection } from "@/components/sections/skills/SkillsSection";
-import { ExperienceSection } from "@/components/sections/experience/ExperienceSection";
-import { AchievementsSection } from "@/components/sections/achievements/AchievementsSection";
-import { ContactSection } from "@/components/sections/contact/ContactSection";
-import { Footer } from "@/components/sections/contact/Footer";
-import { BackgroundParticles } from "@/components/effects/BackgroundParticles";
+import Noise from "@/components/Noise";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { Hero } from "@/components/sections/hero";
+import { About } from "@/components/sections/about";
+import { Projects } from "@/components/sections/projects";
+import { Skills } from "@/components/sections/skills";
+import { Journey } from "@/components/sections/journey";
+import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-hidden bg-[var(--background)]">
-      {/* Dynamic Background */}
-      <BackgroundParticles />
-      
-      {/* Navigation */}
-      <Navbar />
-      
-      {/* Main Sections */}
-      <div className="flex flex-col">
+    <div className="relative min-h-svh flex flex-col bg-paper text-ink">
+      <Noise opacity={0.025} fps={0} fixed blendMode="multiply" />
+      <SiteHeader />
+      <main className="flex-1">
         <Hero />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <AchievementsSection />
-        <ContactSection />
-        <Footer />
-      </div>
-    </main>
+        <About />
+        <Projects />
+        <Skills />
+        <Journey />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
