@@ -4,8 +4,7 @@ export const identity = {
   roleLine: "AI Builder • Full Stack Developer • Problem Solver",
   heroStatement: "Building products. Engineering solutions. Exploring AI.",
   founderNote: "Founder of ContriTrack · Open-source Project Admin",
-  about:
-    "I build products end to end: ContriTrack for fair collaboration, STYLA for wardrobe-aware styling, and PulseMark for market monitoring. I also maintain SkillVerse and help contributors ship useful improvements.",
+  aboutLead: "I build products, apply AI, and help teams ship.",
   email: "khushinayak127@gmail.com",
   github: "https://github.com/Khushi1310-nayak",
   linkedin: "https://www.linkedin.com/in/manisa-nayak-185bb5378/",
@@ -14,6 +13,25 @@ export const identity = {
     "https://drive.google.com/file/d/1GHcZXexxM8zk5YKExiXPT-BkajVZUWAe/view?usp=drive_link",
   portrait: "/assets/portrait.png",
 };
+
+export const aboutPoints = [
+  {
+    title: "Three products",
+    body: "ContriTrack for fair collaboration, STYLA for wardrobe-aware styling, and PulseMark for market monitoring.",
+  },
+  {
+    title: "AI in practice",
+    body: "Multi-agent styling in STYLA and AI-assisted sprint insights in ContriTrack, shaped around specific product needs.",
+  },
+  {
+    title: "Open-source leadership",
+    body: "SkillVerse maintainer and ECSoC project admin, reviewing contributor work and helping shared features move forward.",
+  },
+  {
+    title: "End-to-end ownership",
+    body: "From defining the problem and architecture through implementation, integrations, and launch readiness.",
+  },
+];
 
 export const drives = [
   {

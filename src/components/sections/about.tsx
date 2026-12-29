@@ -3,7 +3,7 @@
 import FadeContent from "@/components/FadeContent";
 import AnimatedContent from "@/components/AnimatedContent";
 import { SectionHeading } from "@/components/section-heading";
-import { drives, identity } from "@/data/content";
+import { aboutPoints, drives, identity } from "@/data/content";
 
 export function About() {
   return (
@@ -19,9 +19,26 @@ export function About() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <FadeContent duration={0.9} blur>
-              <p className="editorial-display editorial-dropcap text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.28] text-ink max-w-[28ch]">
-                {identity.about}
+              <p className="editorial-display mb-8 max-w-[24ch] text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.18] text-ink">
+                {identity.aboutLead}
               </p>
+              <div className="border-t border-rule">
+                {aboutPoints.map((point, i) => (
+                  <div key={point.title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-rule py-5">
+                    <span className="pt-1 font-mono text-[11px] text-brass">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-[1.45rem] leading-tight text-ink">
+                        {point.title}
+                      </h3>
+                      <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-ink-soft">
+                        {point.body}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </FadeContent>
           </div>
 
