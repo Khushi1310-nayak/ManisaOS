@@ -4,11 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SplitText from "@/components/SplitText";
 import FadeContent from "@/components/FadeContent";
+import ShinyText from "@/components/ShinyText";
 import SpotlightCard from "@/components/SpotlightCard";
 import Noise from "@/components/Noise";
-import ShinyText from "@/components/ShinyText";
 import { identity } from "@/data/content";
 
 export function Hero() {
@@ -17,18 +16,31 @@ export function Hero() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
-            <SplitText
-              text={identity.name}
-              tag="h1"
-              trigger="load"
-              splitType="words"
-              effect="rise"
-              mask
-              delay={110}
-              duration={1.15}
-              textAlign="left"
-              className="editorial-display text-[clamp(4.25rem,10vw,9.5rem)] text-ink"
-            />
+            <h1
+              aria-label={identity.name}
+              className="editorial-display flex flex-wrap items-baseline gap-x-[0.2em] text-[clamp(4.25rem,10vw,9.5rem)] leading-[0.98]"
+            >
+              <ShinyText
+                text="Manisa"
+                color="#171411"
+                shineColor="#7a2330"
+                trigger="hover"
+                speed={2.6}
+                shineWidth={24}
+                glow={0.12}
+                className="inline-block"
+              />
+              <ShinyText
+                text="Nayak"
+                color="#7a2330"
+                shineColor="#c9a86a"
+                trigger="hover"
+                speed={2.6}
+                shineWidth={24}
+                glow={0.12}
+                className="inline-block"
+              />
+            </h1>
 
             <FadeContent trigger="mount" delay={0.35} duration={0.9}>
               <ShinyText
