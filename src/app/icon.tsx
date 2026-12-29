@@ -27,7 +27,7 @@ export default function Icon() {
           boxSizing: "border-box",
         }}
       >
-        MN
+        M
       </div>
     ),
     {

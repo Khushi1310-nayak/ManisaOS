@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/assets/manisa-mark.svg" alt="Manisa Nayak MN monogram" width="72" height="72" />
+<img src="./public/assets/manisa-mark.svg" alt="Manisa Nayak M mark" width="72" height="72" />
 
 # ManisaOS
 
@@ -9,10 +9,6 @@
 *An editorial personal portfolio for Manisa Nayak — built to present three flagship products, real experience, and selected credentials with restraint, typography, and craft.*
 
 <br/>
-
-[![Editorial hero preview](./public/assets/hero-preview.png)](https://manisaos.is-a.dev/)
-
-*The portfolio opens with the work and its point of view: no portrait in the hero.*
 
 <br/>
 
@@ -72,7 +68,7 @@ graph TD
 
     subgraph Content ["Static Content & Assets"]
         Data["src/data/content.ts<br/>Identity · Projects · Experience · Certifications"]
-        Public["public/<br/>Hero preview · MN brand mark · 3 project thumbnails · certificates"]
+        Public["public/<br/>Hero preview · M brand mark · 3 project thumbnails · certificates"]
     end
 
     subgraph External ["External Services"]
@@ -144,7 +140,9 @@ Content lives in a single typed module: `src/data/content.ts` — identity, driv
 
 ## Screenshots
 
-The hero image above is the current landing page preview. It uses the typography-led composition and contains no portrait.
+### Editorial hero
+
+[![Editorial hero preview](./public/assets/hero-preview.png)](https://manisaos.is-a.dev/)
 
 | Project | Preview |
 | --- | --- |
