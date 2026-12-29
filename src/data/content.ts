@@ -1,6 +1,6 @@
 export const identity = {
   name: "Manisa Nayak",
-  monogram: "MN",
+  monogram: "M",
   roleLine: "AI Builder • Full Stack Developer • Problem Solver",
   credentialsLine:
     "Aspiring Software Engineer | Full-Stack Developer | Project Admin (ECWoC’26) | Open Source Contributor & Project Admin ECSoC’26",
