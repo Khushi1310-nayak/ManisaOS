@@ -8,6 +8,7 @@ import SplitText from "@/components/SplitText";
 import FadeContent from "@/components/FadeContent";
 import SpotlightCard from "@/components/SpotlightCard";
 import Noise from "@/components/Noise";
+import ShinyText from "@/components/ShinyText";
 import { identity } from "@/data/content";
 
 export function Hero() {
@@ -30,9 +31,16 @@ export function Hero() {
             />
 
             <FadeContent trigger="mount" delay={0.35} duration={0.9}>
-              <p className="mt-7 text-[clamp(1.05rem,1.6vw,1.35rem)] tracking-[0.04em] text-ink font-medium">
-                {identity.roleLine}
-              </p>
+              <ShinyText
+                text={identity.roleLine}
+                color="#7a2330"
+                shineColor="#c9a86a"
+                trigger="hover"
+                speed={2.8}
+                shineWidth={24}
+                glow={0.12}
+                className="mt-7 inline-block text-[clamp(1.05rem,1.6vw,1.35rem)] font-medium tracking-[0.04em]"
+              />
               <p className="editorial-measure mt-5 text-base md:text-lg leading-[1.75] text-ink-soft">
                 I build full-stack products where careful engineering meets applied AI — from fair
                 collaboration analytics to multi-agent styling and event-driven market intelligence.

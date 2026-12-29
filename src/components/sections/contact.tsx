@@ -103,9 +103,16 @@ export function Contact() {
               ))}
             </div>
 
-            <p className="font-serif italic text-xl text-oxblood mt-10">
-              {identity.roleLine}
-            </p>
+            <ShinyText
+              text={identity.roleLine}
+              color="#7a2330"
+              shineColor="#c9a86a"
+              trigger="hover"
+              speed={2.8}
+              shineWidth={24}
+              glow={0.12}
+              className="mt-10 inline-block font-serif text-xl italic"
+            />
           </div>
 
           <div className="lg:col-span-7">
