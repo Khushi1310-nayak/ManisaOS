@@ -1,36 +1,226 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+
+# ManisaOS
+
+### Editorial Portfolio · Full-Stack & AI Product Builder
+
+*An editorial personal portfolio for Manisa Nayak — built to present three flagship products, real experience, and selected credentials with restraint, typography, and craft.*
+
+<br/>
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Radix-black?style=for-the-badge&logo=shadcnui)](https://ui.shadcn.com/)
+[![React Bits](https://img.shields.io/badge/React_Bits-Motion-7C3AED?style=for-the-badge)](https://reactbits.dev/)
+[![EmailJS](https://img.shields.io/badge/EmailJS-Contact-green?style=for-the-badge&logo=emailjs)](https://www.emailjs.com/)
+[![Status](https://img.shields.io/badge/Project-Live_&_Verified-success?style=for-the-badge)](https://manisaos.is-a.dev/)
+
+</div>
+
+---
+
+## Overview
+
+Most developer portfolios try to impress with volume: animated 3D scenes, live telemetry widgets, dozens of half-documented cards, and glowing dashboards. ManisaOS takes the opposite approach — a short, magazine-grade editorial site where every section earns its place.
+
+The palette is **Paper · Ink · Oxblood · Brass** (`#F5F0E6`, `#161411`, `#7A2330`, `#B08D57`), set in **Instrument Serif** and **Geist**. Three flagship products — **ContriTrack**, **STYLA**, and **PulseMark** — are documented from problem statement through architecture, with dedicated full-width case study pages instead of cramped modals.
+
+---
+
+## Core Features
+
+| Feature | What it does |
+| --- | --- |
+| **Editorial brand system** | Paper/ink/oxblood/brass tokens, hairline rules, drop caps, controlled measure (`ch`), static paper grain |
+| **SplitText opening hero** | Staggered word reveal on the name, framed portrait in a brass-lit glass plate, positioning line and direct CTAs |
+| **Editorial index sections** | About with the five *What Drives Me* values, skills taxonomy, and a merged Journey (experience + leadership + credentials) |
+| **Three flagship case studies** | ContriTrack, STYLA, and PulseMark with real README-derived details, exact project thumbnails, live app + repository links |
+| **Dedicated case study routes** | `/work/contritrack`, `/work/styla`, `/work/pulsemark` — full-width pages with sticky metadata rail, architecture notes, constraints, and next-case navigation |
+| **Six selected certifications** | HackerRank, Kaggle × Google, McKinsey.org, Microsoft SQL AI Developer Associate, Oracle Agentic AI Foundations, Google for Startups |
+| **EmailJS contact form** | Four-field form (`user_name`, `user_email`, `subject`, `message`) with loading, success, and direct-email fallback states |
+| **Soft glass & glow interactions** | Translucent paper glass, oxblood border glow, light sheen sweep, spotlight hover, subtle click ripple |
+| **Motion & sound** | GSAP / React Bits scroll reveals, magnetic-free stationary CTAs, scroll progress hairline, soft synthesized click tick (with footer mute toggle) |
+| **Responsive navigation** | Fixed transparent-to-paper header with shadcn Sheet drawer on mobile |
+
+---
+
+## System Architecture
+
+```mermaid
+graph TD
+    Browser["Client Browser (Next.js 16 App Router)"]
+
+    subgraph Pages ["App Router Pages"]
+        Home["Home (/)<br/>Hero · About · Work · Skills · Journey · Contact"]
+        CaseStudies["Case Studies (/work/[slug])<br/>Static params: contritrack · styla · pulsemark"]
+    end
+
+    subgraph UILayer ["Component & Design Layer"]
+        Shadcn["shadcn/ui (Radix Nova)<br/>Button · Sheet · Input · Textarea · Label"]
+        ReactBits["React Bits (GSAP)<br/>SplitText · FadeContent · AnimatedContent · SpotlightCard · GlareHover · ShinyText · Noise"]
+        Motion["Custom Editorial Motion<br/>ClickFeedback · ScrollProgress"]
+    end
+
+    subgraph Content ["Static Content & Assets"]
+        Data["src/data/content.ts<br/>Identity · Projects · Experience · Certifications"]
+        Public["public/<br/>Portrait · 3 thumbnails · 4 certificate files"]
+    end
+
+    subgraph External ["External Services"]
+        EmailJS["EmailJS<br/>Contact form delivery"]
+        Vercel["Vercel<br/>Build & deployment"]
+    end
+
+    Browser --> Home
+    Browser --> CaseStudies
+    Home --> Shadcn
+    Home --> ReactBits
+    CaseStudies --> Shadcn
+    CaseStudies --> ReactBits
+    Pages --> Motion
+    Pages --> Data
+    Pages --> Public
+    Home -- "Form submit" --> EmailJS
+    Vercel -- "Serves" --> Browser
+```
+
+---
+
+## Tech Stack
+
+| Category | Technology |
+| --- | --- |
+| **Framework** | Next.js 16.5 (App Router, Server Components, Static Generation) |
+| **Language** | TypeScript (Strict Mode) |
+| **Styling & UI** | Tailwind CSS 4, shadcn/ui (Radix Nova), CSS design tokens |
+| **Typography** | Instrument Serif (display) + Geist (body / UI) via `next/font/google` |
+| **Animation** | React Bits (GSAP 3, `@gsap/react`), custom Web Audio click feedback |
+| **Icons** | Lucide React + inline brand SVGs |
+| **Forms** | EmailJS (`@emailjs/browser`) |
+| **Deployment** | Vercel · `manisaos.is-a.dev` |
+
+---
+
+## Routes & Pages
+
+| Route | Type | Description |
+| :--- | :---: | :--- |
+| `/` | Static | Editorial homepage: hero, about, three flagship projects, skills, journey (experience + leadership + six certifications), contact |
+| `/work/contritrack` | Static | Case study — AI-powered academic collaboration & contribution analytics |
+| `/work/styla` | Static | Case study — multi-agent fashion intelligence system |
+| `/work/pulsemark` | Static | Case study — event-driven temporal change engine for Indian equities |
+| `/_not-found` | Static | Branded 404 page |
+
+---
+
+## Design System
+
+| Token / Primitive | Value / Purpose |
+| --- | --- |
+| `--paper` | `#F5F0E6` — warm editorial ground |
+| `--paper-deep` | `#EBE3D3` — secondary surface |
+| `--ink` | `#161411` — primary type |
+| `--oxblood` | `#7A2330` — brand signature, CTAs, kicker, hairline accents |
+| `--brass` | `#B08D57` — index numbers, rules, quiet details |
+| `--rule` | `rgba(22, 20, 17, 0.16)` — hairline dividers |
+| `.editorial-glass` | Translucent paper glass with backdrop blur and inset highlight |
+| `.editorial-glow` | Oxblood border glow on hover (no position shift) |
+| `.editorial-sheen` | Light sweep across buttons on hover |
+| `.editorial-display` | Instrument Serif display type with tight tracking |
+| `.editorial-dropcap` | Oxblood drop cap for the opening paragraph |
+
+Content lives in a single typed module: `src/data/content.ts` — identity, drives, skills, flagship projects, experience, open-source leadership, certifications, and EmailJS configuration.
+
+---
+
+## Screenshots
+
+| View | Preview |
+| --- | --- |
+| Hero & portrait | ![Portrait](./public/assets/portrait.png) |
+| ContriTrack thumbnail | ![ContriTrack](./public/assets/projects/contritrack-thumb.png) |
+| STYLA thumbnail | ![STYLA](./public/assets/projects/styla-thumb.png) |
+| PulseMark thumbnail | ![PulseMark](./public/assets/projects/pulsemark-thumb.png) |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Khushi1310-nayak/ManisaOS.git
+cd ManisaOS
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Environment
 
-## Learn More
+No environment variables are required. Contact form delivery uses the public EmailJS service, template, and key configured in `src/data/content.ts`:
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+export const emailjs = {
+  serviceId: "service_zx3woab",
+  templateId: "template_99b8pxu",
+  publicKey: "F2QOgnDZ3MLTP5-7N",
+};
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Run
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev       # development server
+npm run build     # production build
+npm run lint      # eslint
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+- Long-form writing / engineering notes alongside the case studies
+- Optional dark editorial reading mode
+- Expanded visual gallery per flagship project
+- Case-study metrics and post-launch updates as products grow
+
+## Explore
+
+- **Live portfolio:** https://manisaos.is-a.dev
+- **ContriTrack:** https://www.contritrack.app · [Repository](https://github.com/Khushi1310-nayak/ContriTrack)
+- **STYLA:** https://styla-eta.vercel.app · [Repository](https://github.com/Khushi1310-nayak/STYLA)
+- **PulseMark:** https://pulse-mark-web.vercel.app · [Repository](https://github.com/Khushi1310-nayak/PulseMark)
+- **Résumé:** [View on Google Drive](https://drive.google.com/file/d/1GHcZXexxM8zk5YKExiXPT-BkajVZUWAe/view?usp=drive_link)
+
+---
+
+## License
+
+MIT License.
+
+---
+
+## Author
+
+**Manisa Nayak** — Student · Full-Stack Developer · AI Product Builder
+
+| Platform | Link |
+| --- | --- |
+| GitHub | [@Khushi1310-nayak](https://github.com/Khushi1310-nayak) |
+| LinkedIn | [Manisa Nayak](https://www.linkedin.com/in/manisa-nayak-185bb5378/) |
+| Email | [khushinayak127@gmail.com](mailto:khushinayak127@gmail.com) |
+
+---
+
+<div align="center">
+
+If you found ManisaOS interesting or useful, please consider giving it a **Star** on GitHub.
+
+</div>
