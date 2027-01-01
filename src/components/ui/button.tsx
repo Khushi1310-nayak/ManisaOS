@@ -19,9 +19,11 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         editorial:
-          "editorial-glass editorial-glow editorial-sheen rounded-none border-oxblood/45 text-oxblood hover:bg-oxblood hover:text-paper tracking-[0.12em] uppercase",
+          "editorial-glass editorial-glass-btn editorial-glow editorial-sheen rounded-none border-oxblood/50 text-oxblood hover:bg-oxblood hover:text-paper hover:border-oxblood hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_30px_-6px_rgba(122,35,48,0.65)] tracking-[0.12em] uppercase",
+        "editorial-outline":
+          "editorial-glass editorial-glass-btn editorial-glow editorial-sheen rounded-none border-oxblood/55 text-oxblood hover:border-oxblood hover:bg-oxblood/[0.07] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_0_26px_-8px_rgba(122,35,48,0.55)] tracking-[0.12em] uppercase",
         "editorial-solid":
-          "editorial-glow editorial-sheen rounded-none border-oxblood bg-oxblood text-paper hover:bg-oxblood-deep shadow-[0_0_24px_-8px_rgba(122,35,48,0.6)] hover:shadow-[0_0_32px_-6px_rgba(122,35,48,0.7)]",
+          "editorial-glass-btn editorial-glow editorial-sheen rounded-none border-oxblood bg-oxblood text-paper hover:bg-oxblood-deep shadow-[0_0_24px_-8px_rgba(122,35,48,0.55)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_32px_-6px_rgba(122,35,48,0.78)]",
       },
       size: {
         default:

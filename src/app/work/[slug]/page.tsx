@@ -14,6 +14,10 @@ import { projects } from "@/data/content";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+// The full case-study page is derived from the route slug, so it can't share a
+// single prefetched App Shell across all /work/[slug] links (Next.js 16 instant navigation).
+export const instant = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
@@ -98,7 +102,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     alt={project.imageAlt}
                     fill
                     priority
-                    sizes="100vw"
+                    sizes="(max-width: 1024px) 100vw, (max-width: 1400px) 92vw, 1264px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 </div>

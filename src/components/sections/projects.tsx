@@ -55,7 +55,7 @@ function ProjectCaseStudy({ project }: { project: Project }) {
                 GitHub <GithubIcon className="ml-2 size-3.5" />
               </a>
             </Button>
-            <Button asChild variant="ghost" className="rounded-none h-11 px-3 text-ink hover:text-oxblood hover:bg-oxblood/5 tracking-[0.12em] uppercase text-xs editorial-link">
+            <Button asChild variant="editorial-outline" className="h-11 px-5 text-xs">
               <Link href={`/work/${project.slug}`}>
                 <BookOpen className="mr-2 size-3.5" /> Case Study
                 <ArrowUpRight className="ml-1.5 size-3.5" />
