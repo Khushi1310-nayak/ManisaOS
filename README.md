@@ -140,15 +140,14 @@ Content lives in a single typed module: `src/data/content.ts` — identity, driv
 
 ## Screenshots
 
-### Editorial hero
+Captured from the live site at [manisaos.is-a.dev](https://manisaos.is-a.dev/). Click any screenshot to open that page.
 
-[![Editorial hero preview](./public/assets/hero-preview.png)](https://manisaos.is-a.dev/)
-
-| Project | Preview |
-| --- | --- |
-| ContriTrack | ![ContriTrack](./public/assets/projects/contritrack-thumb.png) |
-| STYLA | ![STYLA](./public/assets/projects/styla-thumb.png) |
-| PulseMark | ![PulseMark](./public/assets/projects/pulsemark-thumb.png) |
+| Homepage | Case study pages |
+| :---: | :---: |
+| **01 · Editorial hero**<br/>[![Editorial hero](./public/screenshots/home-hero.png)](https://manisaos.is-a.dev/)<br/><sub>[Open home ↗](https://manisaos.is-a.dev/)</sub> | **01 · ContriTrack**<br/>[![ContriTrack case study](./public/screenshots/contritrack.png)](https://manisaos.is-a.dev/work/contritrack)<br/><sub>[Read case study ↗](https://manisaos.is-a.dev/work/contritrack)</sub> |
+| **02 · Selected work**<br/>[![Selected work](./public/screenshots/home-work.png)](https://manisaos.is-a.dev/#work)<br/><sub>[Explore work ↗](https://manisaos.is-a.dev/#work)</sub> | **02 · STYLA**<br/>[![STYLA case study](./public/screenshots/styla.png)](https://manisaos.is-a.dev/work/styla)<br/><sub>[Read case study ↗](https://manisaos.is-a.dev/work/styla)</sub> |
+| **03 · Journey & credentials**<br/>[![Journey and credentials](./public/screenshots/home-journey.png)](https://manisaos.is-a.dev/#journey)<br/><sub>[View journey ↗](https://manisaos.is-a.dev/#journey)</sub> | **03 · PulseMark**<br/>[![PulseMark case study](./public/screenshots/pulsemark.png)](https://manisaos.is-a.dev/work/pulsemark)<br/><sub>[Read case study ↗](https://manisaos.is-a.dev/work/pulsemark)</sub> |
+| **04 · Contact**<br/>[![Contact](./public/screenshots/home-contact.png)](https://manisaos.is-a.dev/#contact)<br/><sub>[Get in touch ↗](https://manisaos.is-a.dev/#contact)</sub> | **04 · SkillVerse**<br/>[![SkillVerse maintainer case study](./public/screenshots/skillverse.png)](https://manisaos.is-a.dev/case-studies/skillverse)<br/><sub>[Read case study ↗](https://manisaos.is-a.dev/case-studies/skillverse)</sub> |
 
 ---
 
