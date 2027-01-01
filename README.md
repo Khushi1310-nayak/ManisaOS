@@ -204,7 +204,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - **ContriTrack:** https://www.contritrack.app · [Repository](https://github.com/Khushi1310-nayak/ContriTrack)
 - **STYLA:** https://styla-eta.vercel.app · [Repository](https://github.com/Khushi1310-nayak/STYLA)
 - **PulseMark:** https://pulse-mark-web.vercel.app · [Repository](https://github.com/Khushi1310-nayak/PulseMark)
-- **Résumé:** [View on Google Drive](https://drive.google.com/file/d/1GHcZXexxM8zk5YKExiXPT-BkajVZUWAe/view?usp=drive_link)
+- **Résumé:** [View on Google Drive](https://drive.google.com/file/d/1_JkLc8eKLlHoRjEFT-WGsPMXlQ97QvOy/view?usp=drive_link)
 
 ---
 

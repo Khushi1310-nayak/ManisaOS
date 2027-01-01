@@ -8,9 +8,10 @@ export const identity = {
   email: "khushinayak127@gmail.com",
   github: "https://github.com/Khushi1310-nayak",
   linkedin: "https://www.linkedin.com/in/manisa-nayak-185bb5378/",
-  resume: "/assets/Manisa_Nayak_Resume.pdf",
+  resume:
+    "https://drive.google.com/file/d/1_JkLc8eKLlHoRjEFT-WGsPMXlQ97QvOy/view?usp=drive_link",
   resumeUrl:
-    "https://drive.google.com/file/d/1GHcZXexxM8zk5YKExiXPT-BkajVZUWAe/view?usp=drive_link",
+    "https://drive.google.com/file/d/1_JkLc8eKLlHoRjEFT-WGsPMXlQ97QvOy/view?usp=drive_link",
   portrait: "/assets/portrait.png",
 };
 
